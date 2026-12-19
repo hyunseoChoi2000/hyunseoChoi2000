@@ -9,6 +9,7 @@ AI반도체융합과에서 공부하고 있습니다. 반도체 기반에 AI 기
 |---|---|---|
 | [ESP32 IMU 동작 인식](https://github.com/hyunseoChoi2000/esp32-imu-motion-recognition) | 마이크로컨트롤러 위에서 직접 돌아가는 TinyML 손동작 인식 | ESP32-S3, FreeRTOS, TFLite Micro |
 | [YOLOv8 재활용품 탐지](https://github.com/hyunseoChoi2000/yolov8-recycling-detection) | 직접 수집한 데이터로 학습 + 데이터셋 품질 개선·공개 | YOLOv8, PyTorch |
+| [AI 면접 도우미 — 음성 분석 (팀)](https://github.com/hyunseoChoi2000/interview-ai-voice-analysis) | 면접 답변 음성을 평가하는 CNN+BiGRU 모델 설계·학습·서비스 연결 | PyTorch, librosa, FastAPI |
 | [3D 손 추적 (팀)](https://github.com/hyunseoChoi2000/3d-hand-tracker-team-12) | 라즈베리파이 3대와 카메라로 다중 시점 손 랜드마크 추적 | Raspberry Pi, MediaPipe, TCP |
 | [AI 시스템반도체 설계 2기](https://github.com/hyunseoChoi2000/AI-SoC-Design-2nd) | 교육과정 과제·프로젝트 기록 | YOLO, TFLite |
 
@@ -22,11 +23,12 @@ ESP32-S3에 MPU-6050 센서를 연결하고, 보드 위에서 INT8 양자화 모
 
 ## 🤖 AI · 컴퓨터 비전
 
-### 🎤 Mock Interview AI — AI 면접 보조 프로그램
+### 🎤 Mock Interview AI — AI 면접 보조 프로그램 (4인 팀, 음성 분석 담당) — [음성 파트 저장소](https://github.com/hyunseoChoi2000/interview-ai-voice-analysis)
 웹캠 영상·음성·답변을 실시간으로 분석해 면접 피드백을 제공하는 프로그램입니다.
 - **구조**: Webcam/Mic → React(Vite) → WebSocket → FastAPI → 분석 모듈 → Gemini API → 피드백
 - **영상 분석**: MediaPipe·OpenCV로 표정과 자세 분석
-- **음성 분석**: librosa로 Mel Spectrogram, RMS, 무음 구간 분석 / Web Speech API 기반 실시간 STT
+- **음성 분석 (본인 담당)**: librosa로 Mel Spectrogram, RMS, 무음 구간 분석 / Web Speech API 기반 실시간 STT
+  - 스펙트로그램+LLM 평가 → 특징 기반 MLP → **CNN+양방향 GRU 모델(VoiceScoreNet)** 직접 학습·서버 연결로 발전
 - **백엔드**: FastAPI Router, JWT 인증, WebSocket ConnectionManager, 파일 업로드
 
 
